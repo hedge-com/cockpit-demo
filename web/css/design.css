@@ -1,0 +1,196 @@
+/* Оформление поверх каркаса. */
+html:root {
+  --panel: var(--bg); --card: var(--surface); --card-2: var(--bg); --line: var(--border); --line-2: var(--neutral-300);
+  --text: var(--fg); --hint: var(--fg-muted); --ok: var(--profit); --bad: var(--loss); --bad-txt: var(--loss); --warn: var(--fg); --acc: var(--accent); --txt: var(--fg);
+  --ряд-1: var(--accent); --ряд-2: var(--neutral-700); --ряд-3: var(--neutral-400); --ряд-4: var(--accent-soft-border); --ряд-5: var(--neutral-300); --ряд-6: var(--accent-strong); --ряд-7: var(--fg); --ряд-8: var(--neutral-600);
+  --hover: color-mix(in srgb, var(--fg) 5%, transparent); --hover-2: color-mix(in srgb, var(--fg) 3%, transparent);
+  --fon-ok: color-mix(in srgb, var(--profit) 12%, transparent); --fon-bad: color-mix(in srgb, var(--loss) 12%, transparent); --fon-warn: color-mix(in srgb, var(--fg) 9%, transparent); --fon-acc: var(--accent-soft);
+  --край-bad: transparent; --край-warn: transparent; --край-acc: transparent; --край-ok: transparent;
+  --затемнение: color-mix(in srgb, var(--neutral-950) 55%, transparent); --shadow: none; --шаг: 12px;
+}
+html:root[data-theme="dark"] { --card-2: var(--neutral-800); --line-2: var(--neutral-700); --ряд-2: var(--neutral-300); --ряд-3: var(--neutral-500); --ряд-4: var(--accent-soft-border); --ряд-5: var(--neutral-600); --ряд-6: var(--accent-strong); }
+
+body { font: 400 15px/1.4 var(--font-ui); background: var(--bg); }
+.ic svg, .тема svg, .шапка-стрелка svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.dc a { font-weight: inherit; }
+.ic svg, .тема svg, .шапка-стрелка svg { width: 20px; height: 20px; display: block; }
+.шапка-стрелка svg { width: 16px; height: 16px; } .шапка-стрелка.вверх svg { transform: rotate(180deg); }
+b, .kv > b { font-weight: 600; } .num, [data-money] { font-variant-numeric: tabular-nums; }
+.dc .dc-unit, .dc .dc-dec { font-size: 1em; margin: 0; }
+.dc .огромно .dc-unit, .dc .огромно .dc-dec, .dc .метрика > b .dc-unit, .dc .метрика > b .dc-dec { font-size: .62em; }
+.hide-sums .plot { filter: blur(9px); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9px; border: 3px solid var(--bg); }
+.top { background: var(--bg); border: 0; padding: 14px 28px 10px; overflow: visible; }
+.шапка-1 { gap: 10px; min-height: 40px; }
+.brand { font-weight: 600; font-size: 17px; letter-spacing: -.015em; }
+.шапка-2 { padding: 0; gap: 22px; max-height: none; opacity: 1; margin-right: auto; }
+.шм { font-size: 14px; } .шм b { font-weight: 400; margin-left: 4px; } .шм b.pos { color: var(--ok); } .шм b.neg { color: var(--bad); }
+.шапка-плашка { margin: 0; min-height: 36px; padding: 0 12px; font-weight: 600; background: var(--surface); }
+.шапка-плашка.ok { background: var(--surface); } .шапка-плашка.warn { background: var(--fon-warn); } .шапка-плашка.bad { color: var(--loss); }
+.dot, .dot.ok, .dot.warn, .dot.bad { width: 7px; height: 7px; box-shadow: none; } .dot.ok { background: var(--accent); }
+.тема { border: 0; width: 38px; height: 38px; padding: 0; display: grid; place-items: center; color: var(--fg-muted); } .тема:hover { background: var(--surface); }
+.состояние-лист { margin-top: 10px; background: var(--surface); border-radius: var(--radius-md); padding: 12px 16px; }
+.системы { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 24px; }
+.система b { font-size: 14px; } .система > div { font-size: 13px; color: var(--fg-muted); line-height: 1.5; overflow-wrap: anywhere; }
+.система .tag { margin-right: 2px; }
+.side { width: 220px; padding: 18px 16px; background: var(--bg); border-right: 1px solid var(--border); gap: 4px; position: sticky; top: 0; height: 100vh; }
+.side-item { font-size: 15px; font-weight: 600; padding: 0 10px; min-height: 42px; border-radius: var(--radius-sm); color: var(--fg-muted); }
+.side-item.on { background: var(--accent-soft); color: var(--accent); }
+.side-item .ic { width: 20px; opacity: 1; } .side-item .badge { background: none; font-size: 13px; font-weight: 400; color: var(--fg-subtle); padding: 0; }
+.side-item.on .badge { color: inherit; }
+h2.h { font-size: 24px; font-weight: 600; letter-spacing: -.015em; margin: 0 0 14px; line-height: 1.2; } h2.h span { color: var(--fg-subtle); font-weight: 400; }
+.sub { font-size: 14px; margin: -8px 0 14px; }
+.card { border: 0; background: var(--surface); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: var(--шаг); }
+.card-head h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+.card h4, table.tbl th, .вх-заг { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 400; color: var(--fg-muted); }
+.card h4 { font-size: 17px; font-weight: 600; color: var(--fg); margin: 0 0 8px; }
+.btn { border: 1px solid var(--border); background: transparent; border-radius: var(--radius-pill); font-weight: 600; font-size: 14px; padding: 0 16px; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; }
+.btn.sm { min-height: 34px; padding: 0 14px; font-size: 13px; border-radius: var(--radius-pill); }
+.btn.acc { background: var(--accent); border-color: transparent; color: var(--neutral-50); }
+.btn.danger { background: transparent; border-color: var(--loss); color: var(--loss); }
+.tag { border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; padding: 2px 9px; background: var(--card-2); color: var(--fg-muted); }
+.tag.ok, .tag.acc { background: var(--accent-soft); color: var(--accent); } .tag.warn { background: var(--fon-warn); color: var(--fg); } .tag.bad { background: var(--fon-bad); color: var(--loss); }
+.note, .note.warn, .note.bad, .note.ok { border: 0; background: var(--card-2); border-radius: var(--radius-sm); font-size: 13px; padding: 10px 14px; } .note.bad { color: var(--loss); }
+.chips, .сис { background: var(--surface); border: 0; border-radius: var(--radius-pill); padding: 3px; gap: 0; }
+.card .chips { background: var(--card-2); }
+.chips button, .сис button { border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; min-height: 34px; padding: 0 13px; color: var(--fg-muted); }
+.chips button.on, .сис button.on { background: var(--bg); color: var(--accent); }
+.сис button .n, .сис button.on .n { background: none; color: inherit; font-weight: 400; padding: 0; }
+.pick { font-size: 13px; padding: 5px 12px; } .pick.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.kv { padding: 9px 0; font-size: 14px; } .kv > b { font-weight: 400; }
+.stat, .leg { border: 0; } .stat > b, .кап-число { font-weight: 300; letter-spacing: -.02em; }
+.stat > b, .плитки-ряд .stat > b { font-size: 23px; } .плитки-ряд .stat { background: var(--surface); padding: 12px 14px; } .stat > span, .stat .foot, .плитки-ряд .stat > span, .плитки-ряд .stat .foot { font-size: 12px; }
+.bot { border: 0; border-bottom: 1px solid var(--border); background: transparent; margin: 0; } .bot.bot { border-radius: 0; }
+.bot-head { padding: 11px 2px; } .bot + .bot .bot-head { padding: 11px 2px; } .bot-sym { font-size: 16px; font-weight: 600; } .bot-strat, .bot-strat .tag { font-size: 12px; }
+.bot-nums span { font-size: 12px; } .bot-nums b { font-size: 15px; font-weight: 400; }
+.меню { border: 0; background: var(--surface); border-radius: var(--radius-md); overflow: hidden; } .меню button { font-size: 15px; padding: 12px 18px; } .меню .right { font-size: 13px; }
+table.tbl { font-size: 14px; } table.tbl th { font-size: 12px; } table.tbl td { padding-top: 9px; padding-bottom: 9px; }
+.вып-список, .вх-список, .поле { border: 0; background: var(--surface); border-radius: var(--radius-md); } .вып-шапка { background: transparent; font-size: 12px; }
+.вып-строка { padding: 11px 16px; } .вып-имя b, .вып-число b { font-size: 16px; font-weight: 600; } .вып-число b { font-weight: 400; } .вып-шапка { padding: 8px 16px; } .вып-имя > div, .вып-число span { font-size: 12px; }
+.период { margin-bottom: 14px; } .период-окно { font-size: 13px; } .период .chips.прокрутка { flex: 0 1 auto; } .кап-число { font-size: 26px; }
+.бп-бар-инл { background: var(--card-2); } .бп-бар-инл i, .тел-полоса i { background: var(--accent); }
+.chartbox-title { font-size: 13px; }
+.chartbox-legend, .chartbox-why-head, .сноска-шапка, .chartbox-hint { font-size: 13px; } .chartbox-grip > span { height: 3px; width: 44px; background: var(--border); opacity: 1; }
+.экран-шапка { background: var(--bg); border: 0; } .экран-шапка .назад { color: var(--accent); font-weight: 600; }
+.sheet { background: var(--bg); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.свой-период input { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.dim[style*="font-size:11px"], .dim[style*="font-size:12px"] { font-size: 13px !important; } p.warn, span.warn, .warn-txt { font-weight: 600; }
+.подпись { font-size: 13px; color: var(--fg-muted); display: block; }
+.метрики { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--шаг); margin-bottom: var(--шаг); }
+.главное { padding: 16px 18px; } .метрика { background: var(--surface); border-radius: var(--radius-md); padding: 16px 18px; }
+.огромно { display: block; font-weight: 300; font-size: 46px; line-height: 1.12; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.метрика > b { display: block; font-weight: 300; font-size: 30px; line-height: 1.3; letter-spacing: -.02em; }
+.главное small, .метрика small { font-size: 13px; color: var(--fg-muted); }
+.главное .dc-spark { height: 30px; } .биржи-плитки { gap: var(--шаг); margin-bottom: var(--шаг); }
+.биржа-плитка { background: var(--surface); border-radius: var(--radius-md); padding: 12px 16px; } .card .биржа-плитка { background: transparent; padding: 0; }
+.бп-имя { font-size: 15px; font-weight: 600; } .бп-деньги { font-size: 17px; font-weight: 400; } .бп-стат, .бп-пкт { font-size: 12px; }
+html[lang] { --шаг: 8px; } html[lang] body { font-size: 14px; }
+html[lang] .app { display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto 1fr; } html[lang] .body { display: contents; }
+html[lang] .side { grid-column: 1; grid-row: 1 / 3; width: 76px; padding: 12px 6px; gap: 2px; } html[lang] .side .side-item { flex-direction: column; gap: 3px; justify-content: center; min-height: 56px; padding: 0; font-size: 11px; position: relative; }
+html[lang] .side-item .badge { position: absolute; top: 5px; right: 9px; margin: 0; font-size: 11px; } html[lang] .side > .btn { display: none; }
+html[lang] .top { grid-column: 2; padding: 8px 16px; border-bottom: 1px solid var(--border); } html[lang] .шапка-1 { min-height: 36px; } html[lang] .состояние-лист { background: none; padding: 6px 0 2px; margin: 0; } html[lang] .системы { gap: 6px 18px; } html[lang] .система { border-left: 2px solid var(--border); padding-left: 10px; } html[lang] .система b { font-size: 13px; } html[lang] .система > div { font-size: 12px; }
+html[lang] .view { grid-column: 2; padding: 12px 16px 40px; } html[lang] h2.h { font-size: 19px; margin-bottom: 8px; }
+html[lang] .в-верх { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; } html[lang] .в-верх h2.h { margin: 0; } html[lang] .в-верх .период { margin: 0 auto 0 0; }
+html[lang] .в-сетка { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 8px; align-items: start; }
+html[lang] .card, html[lang] .метрика, html[lang] .главное { padding: 10px 14px; } html[lang] .огромно { font-size: 34px; } html[lang] .метрика > b { font-size: 24px; } html[lang] .главное .dc-spark { height: 22px; } html[lang] .card-head h3, html[lang] .card h4 { font-size: 15px; } html[lang] .chips button { min-height: 30px; font-size: 13px; padding: 0 11px; } html[lang] .в-право .биржи-плитки { grid-template-columns: 1fr; gap: 10px; margin: 0; } html[lang] .в-право h2.h, html[lang] .в-право .sub { display: none; }
+html[lang] .в-право .kv { font-size: 13px; padding: 6px 0; } html[lang] .bot-head, html[lang] .bot + .bot .bot-head { padding: 6px 2px; } html[lang] table.tbl td { padding-top: 6px; padding-bottom: 6px; }
+@media (max-width: 1180px) { html[lang] .в-сетка { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  html[lang] .app { display: flex; } html[lang] .body { display: flex; min-height: 0; } html[lang] .side { display: none; }
+  html[lang] .top { padding: calc(6px + env(safe-area-inset-top)) 16px 6px; border: 0; } html[lang] .top .brand { display: block; margin-right: auto; }
+  .шапка-1 { flex-wrap: wrap; gap: 4px 6px; } html[lang] .шапка-2 { order: 9; width: 100%; }
+  html[lang] .view { padding: 8px 16px calc(104px + env(safe-area-inset-bottom)); max-width: none; }
+  .tabbar { display: flex; position: fixed !important; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)) !important; width: auto; padding: 5px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--bg) 66%, transparent); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); z-index: 50; }
+  .tabbar button { flex: 1; min-width: 0; padding: 6px 0 5px; font-size: 10px; font-weight: 600; border-radius: var(--radius-pill); display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--fg-muted); } .tabbar button.on { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .метрики { grid-template-columns: 1fr 1fr; } .метрики .главное { grid-column: 1 / -1; }
+  .метрика > b { font-size: 25px; }
+ html[lang] .в-верх { flex-wrap: wrap; }
+  .период .chips.прокрутка { max-width: 100%; } .биржа-плитка { padding: 10px 12px; } h2.h { font-size: 22px; } .системы { grid-template-columns: 1fr; }
+}
+.система .pos { color: inherit; } html:root[data-theme="dark"] { --ряд-4: var(--accent-strong); }
+.view button:not([class]):not([data-жать]):not([data-раздел]):not(.chips button) { border: 1px solid var(--border); background: transparent; color: var(--fg); border-radius: var(--radius-pill); min-height: 34px; padding: 0 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.вып-шапка, .вып-строка { grid-template-columns: minmax(0, 1fr) 92px 112px; }
+.период { min-width: 0; max-width: 100%; } .период .chips.прокрутка { margin-left: 0; margin-right: 0; min-width: 0; }
+@media (max-width: 860px) { .в-верх .период { width: 100%; } .период { padding: 0; } }
+html:root[data-theme="dark"] { --ряд-4: var(--accent-strong); --ряд-6: var(--accent-on-video); --ряд-7: var(--fg); --ряд-8: var(--neutral-400); }
+.состояние-лист { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px 18px; } .состояние-лист > p { grid-column: 1 / -1; margin: 0; }
+.состояние-лист > .kv { display: block; border: 0; border-left: 2px solid var(--border); padding: 0 0 0 10px; } .состояние-лист > .kv > span { display: block; font-weight: 600; font-size: 13px; color: var(--fg); } .состояние-лист > .kv > b { display: block; text-align: left; font-size: 12px; color: var(--fg-muted); line-height: 1.5; }
+.монеты, .монеты.мини { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 32px; }
+.монета, .монеты.мини .монета { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 104px; align-items: center; gap: 10px; min-height: 34px; padding: 0; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; text-align: left; }
+.монета:hover, .монета.on { background: var(--hover-2); }
+.монета-имя, .монеты.мини .монета-имя { font-size: 14px; font-weight: 600; order: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.монета.on .монета-имя { color: var(--accent); }
+.монета-верх, .монеты.мини .монета-верх { order: 2; flex-wrap: nowrap; font-size: 12px; overflow: hidden; }
+.монета-откр, .монеты.мини .монета-откр { font-size: 12px; } .монета-откр b { font-weight: 400; }
+.монета-знач, .монеты.мини .монета-знач { order: 3; text-align: right; font-size: 14px; font-weight: 400; }
+.метка-биржи { background: none; padding: 0; font-size: 12px; color: var(--fg-muted); }
+.монета-карта { border: 0; }
+.метрики { grid-template-columns: minmax(0, 1.4fr); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.режимы { width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; } .режимы button { flex: none; }
+.в-право > a.card { display: block; color: inherit; }
+
+html[lang] .side > .dim { display: none; }
+@media (max-width: 1180px) { html[lang] .в-сетка { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .метрики { grid-template-columns: 1fr 1fr; } .метрики .метрика:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .метрики { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
+  .монеты, .монеты.мини { grid-template-columns: minmax(0, 1fr); } .монета, .монеты.мини .монета { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) 92px; min-height: 40px; }
+}
+.напр { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--fg-subtle); }
+.напр.альфа { background: var(--series-alpha); } .напр.бета { background: var(--series-beta); } .напр.гамма { background: var(--series-gamma); }
+.мини-сетка { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--шаг); margin-bottom: var(--шаг); grid-auto-flow: dense; }
+html[lang] .view .мини-сетка > .мини { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-height: 84px; padding: 9px 12px; border: 0; border-radius: var(--radius-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+html[lang] .view .мини-сетка > .мини:hover, html[lang] .view .мини-сетка > .мини.on { background: var(--card-2); text-decoration: none; }
+.мини-имя { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; color: var(--fg-muted); } .мини-имя i { font-style: normal; color: var(--fg-subtle); }
+.мини-число { font-size: 21px; font-weight: 300; letter-spacing: -.02em; line-height: 1.25; } .мини-низ { font-size: 12px; color: var(--fg-muted); }
+.мини .кап-куски, .мини .bar { display: flex; margin: 5px 0 1px; } .мини .bar { display: block; }
+.мини-тревога { font-size: 12px; line-height: 1.35; margin-top: 2px; }
+.мини-полное { grid-column: 1 / -1; } .мини-полное > .card { margin: 0; }
+.в-право .биржи-плитки .биржа-плитка { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto auto; align-items: center; gap: 0 8px; }
+.в-право .биржи-плитки .бп-р1, .в-право .биржи-плитки .бп-р2 { display: contents; } .в-право .бп-бар-инл { display: none; }
+.в-право .бп-имя { order: 1; font-size: 14px; } .в-право .бп-стат { order: 2; } .в-право .бп-пкт { order: 3; } .в-право .бп-деньги { order: 4; font-size: 14px; min-width: 76px; text-align: right; }
+.btn.ещё { margin-top: 8px; }
+@media (min-width: 861px) {
+  .монеты, .монеты.мини { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+  .монета, .монеты.мини .монета { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 7px 10px; border: 0; border-radius: var(--radius-sm); background: var(--card-2); }
+  .монета:hover, .монета.on { background: var(--hover); text-decoration: none; } a.монета { color: inherit; }
+  .монета-имя, .монеты.мини .монета-имя { order: 1; } .монета-знач, .монеты.мини .монета-знач { order: 2; } .монета-верх, .монеты.мини .монета-верх { order: 3; grid-column: 1 / -1; }
+  .тел-список { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 6px; margin: 0; } a.тел-строка { border: 0; border-radius: var(--radius-sm); background: var(--card-2); padding: 8px 12px; }
+}
+@media (max-width: 860px) {
+  html[lang] .метрики { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .метрики .метрика:last-child:nth-child(even) { grid-column: auto; }
+  html[lang] .главное { padding: 8px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-items: center; } html[lang] .главное .огромно { font-size: 30px; } .главное > .подпись { grid-column: 1 / -1; }
+  .главное > small { grid-column: 1 / -1; } html[lang] .главное .dc-spark { grid-column: 2; grid-row: 2; height: 26px; width: 100%; }
+  html[lang] .метрика { padding: 7px 9px; } html[lang] .метрика > b { font-size: 18px; line-height: 1.3; white-space: nowrap; } .dc .метрика > b .dc-unit, .dc .метрика > b .dc-dec { font-size: .72em; }
+  .метрика .подпись { font-size: 12px; white-space: nowrap; } html[lang] .метрика small { font-size: 11px; display: block; } .метрика .dc-spark { display: none; }
+  .карта-график .chartbox-legend { font-size: 12px; gap: 2px 10px; }
+}
+.мини-число small { font-size: 13px; letter-spacing: 0; color: var(--fg-muted); } .монеты + .note { margin-top: 10px; }
+@media (min-width: 1100px) {
+ html[lang] :has(> .bot + .bot) { display: grid; align-content: start; align-items: start; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+ html[lang] :has(> .bot + .bot) > :not(.bot) { grid-column: 1 / -1; justify-self: stretch; }
+ html[lang] :has(> .bot + .bot) > button:not(.bot) { justify-self: start; }
+ html[lang] :has(> .bot + .bot) > .bot.bot { margin: 0; border: 0; border-radius: var(--radius-md); background: var(--surface); height: auto; }
+ html[lang] :has(> .bot + .bot) > .bot .bot-head.bot-head { flex-wrap: wrap; gap: 8px; padding: 12px 14px; }
+ html[lang] .bot + .bot .bot-nums span, html[lang] .bot .bot-nums span { display: block; }
+ html[lang] :has(> .bot + .bot) > .bot .bot-head > div:first-child { flex: 1 0 100%; }
+ html[lang] :has(> .bot + .bot) > .bot .bot-strat { flex-wrap: wrap; white-space: normal; }
+ html[lang] :has(> .bot + .bot) > .bot .bot-nums { width: 100%; margin: 0; justify-content: space-between; }
+ html[lang] :has(> .bot + .bot) > .bot .bot-nums div { min-width: 0; text-align: left; }
+}
+
+.напр.итог { background: var(--series-total); }
+html[lang] .метрика { padding: 8px 12px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-content: center; }
+.метрика > .подпись, .метрика > b, .метрика > small { grid-column: 1; white-space: nowrap; } html[lang] .метрика > b { font-size: 22px; line-height: 1.25; }
+html[lang] .метрика .dc-spark { grid-column: 2; grid-row: 1 / 4; align-self: center; justify-self: end; width: 100%; max-width: 96px; height: 30px; margin: 0; }
+html[lang] .главное { padding: 8px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; align-content: center; }
+.главное > .подпись, .главное > small { grid-column: 1 / -1; } html[lang] .главное .dc-spark { grid-column: 2; grid-row: 2; align-self: center; width: 100%; height: 30px; margin: 0; } .главное .огромно { white-space: nowrap; }
+@media (max-width: 1400px) and (min-width: 861px) { html[lang] .метрики { grid-template-columns: minmax(0, 1.8fr); } html[lang] .метрика { grid-template-columns: minmax(0, 1fr); } html[lang] .метрика .dc-spark { display: none; } }
+@media (max-width: 860px) {
+  html[lang] .метрики { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; } .метрики .метрика:last-child:nth-child(even) { grid-column: auto; }
+  html[lang] .метрика { grid-template-columns: minmax(0, 1fr); padding: 7px 8px; } html[lang] .метрика .dc-spark { display: none; }
+  html[lang] .метрика .подпись { font-size: 12px; } .метрика .напр { width: 7px; height: 7px; margin-right: 4px; }
+  html[lang] .метрика > b { font-size: 17px; line-height: 1.35; letter-spacing: -.03em; } html[lang] .метрика small { font-size: 11px; letter-spacing: -.01em; }
+  .карта-график .chartbox-legend { font-size: 12px; gap: 2px 10px; }
+}

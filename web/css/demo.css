@@ -1,0 +1,35 @@
+/* Только для демо: плашка сверху и мелочи новых экранов. */
+.демо { display: flex; align-items: center; gap: 8px 12px; padding: 8px 8px 8px 14px; margin-bottom: 14px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--fg); font-size: 13px; line-height: 1.35; }
+.демо strong { color: var(--accent); font-weight: 600; }
+.демо span { flex: 1; min-width: 0; }
+.демо button { white-space: nowrap; }
+.строка-правки { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.строка-правки:first-of-type { border-top: 0; }
+.строка-правки label { flex: 1; min-width: 0; }
+.строка-правки small { display: block; color: var(--fg-muted); font-size: 12px; }
+.строка-правки input { width: 120px; }
+.цн-искра { width: 110px; display: inline-block; vertical-align: middle; }
+.цн-искра .dc-spark { margin: 0; }
+.цн-книга td.доля { background: linear-gradient(to left, var(--тон) var(--д), transparent 0); }
+.chips.прокрутка { max-width: 100%; min-width: 0; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+.chips.прокрутка::-webkit-scrollbar { display: none; }
+.chips.прокрутка button { flex: none; }
+.бп-имя i.venue { width: 22px; height: 22px; border-radius: 6px; }
+.строка-правки label { font-size: inherit; }
+.строка-правки input { height: 36px; padding: 0 10px; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.bot-nums b, .экран-числа b, .плитки-ряд .stat > b { white-space: nowrap; }
+.экран-числа { gap: 14px 22px; }
+.btn-row { margin-top: 10px; }
+html[lang] .bot .bot-nums span { display: block; }
+html[lang] .bot .bot-nums.bot-nums b span, .экран-числа b span { display: inline !important; font-size: inherit; color: inherit; }
+.chips.прокрутка { margin-bottom: 8px; }
+@media (max-width: 760px) {
+    html[lang] .bot .bot-head.bot-head { flex-wrap: wrap; gap: 8px; }
+    html[lang] .bot .bot-head > div:first-child { flex: 1 0 100%; }
+    html[lang] .bot .bot-nums { width: 100%; margin: 0; justify-content: space-between; }
+    html[lang] .bot .bot-nums div { min-width: 0; text-align: left; }
+    .плитки-ряд.grid3 { grid-template-columns: 1.6fr 1fr 1fr; }
+    .плитки-ряд .stat > b { font-size: 18px; }
+    .экран-числа b { font-size: 14px; }
+    html[lang] table.tbl { font-size: 13px; }
+}
