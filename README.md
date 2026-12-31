@@ -10,9 +10,11 @@
 |---|---|---|---|
 | ![](screens/m-overview.png) | ![](screens/m-screener.png) | ![](screens/m-bots.png) | ![](screens/m-trades.png) |
 
-## Посмотреть без установки
+## Посмотреть
 
-Открой раздел [Releases](../../releases/latest), скачай `cockpit-demo-site.zip`, распакуй и открой двойным щелчком `index.html`.
+**[Открыть живое демо](https://hedge-com.github.io/cockpit-demo/)**, на компьютере или телефоне, установка не нужна.
+
+Без интернета: в разделе [Releases](../../releases/latest) лежит `cockpit-demo-site.zip`, внутри `index.html`, он открывается двойным щелчком.
 
 ## Что внутри
 
@@ -69,8 +71,11 @@ npm run build      # собрать папку site/
 
 ## Как прислать правки
 
+1. Нажми **Fork** вверху страницы: появится твоя копия репозитория.
+2. Скачай её и сделай правки в отдельной ветке:
+
 ```bash
-git clone https://github.com/hedge-com/cockpit-demo.git
+git clone https://github.com/ТВОЙ_ЛОГИН/cockpit-demo.git
 cd cockpit-demo
 git checkout -b my-changes
 # правки
@@ -79,7 +84,9 @@ git commit -m "Что поменял и на каком экране"
 git push -u origin my-changes
 ```
 
-Потом на странице репозитория нажми **Compare & pull request**, опиши правку парой строк и приложи снимки «было» и «стало». ИИ-агент (Claude Code, Codex, Cursor) сделает эти шаги сам, если попросить.
+3. На GitHub нажми **Compare & pull request**, опиши правку парой строк и приложи снимки «было» и «стало».
+
+ИИ-агент (Claude Code, Codex, Cursor) сделает эти шаги сам, если попросить. Когда правку примут, живое демо обновится само.
 
 ## Устройство
 
